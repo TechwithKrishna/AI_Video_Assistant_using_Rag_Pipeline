@@ -1,0 +1,52 @@
+# ─────────────────────────────────────────
+# AI Meeting Assistant — requirements.txt
+# ─────────────────────────────────────────
+
+# ── Audio / Video download ──────────────
+yt-dlp>=2024.3.10               # Download audio from YouTube URLs
+pydub>=0.25.1                   # Audio file manipulation / conversion
+ffmpeg-python>=0.2.0            # FFmpeg bindings (ffmpeg binary required separately)
+
+# ── Transcription ───────────────────────
+openai-whisper>=20231117        # Local Whisper transcription
+torch>=2.2.0                    # Whisper backend (CPU or CUDA)
+torchaudio>=2.2.0               # Audio support for torch
+
+# ── Translation (Hindi → English) ───────
+deep-translator>=1.11.4         # Lightweight, free translation wrapper
+# Alternative: googletrans==4.0.0rc1 (less stable but works)
+
+# ── LLM / LangChain ─────────────────────
+langchain>=0.2.0                # LangChain core
+langchain-core>=0.2.0           # LCEL primitives
+langchain-google-genai>=1.0.5   # Google Generative AI (Gemini) integration
+google-generativeai>=0.5.4      # Underlying Google GenAI SDK
+
+# ── RAG / Vector Store ──────────────────
+chromadb>=0.5.0                 # Local vector store
+langchain-chroma>=0.1.2         # LangChain ↔ ChromaDB bridge
+
+# ── Embeddings ──────────────────────────
+# Google Embeddings are included in langchain-google-genai above
+
+# ── Text splitting ──────────────────────
+tiktoken>=0.7.0                 # Token-aware text splitting
+langchain_text_splitters
+
+# ── Streamlit UI ────────────────────────
+streamlit>=1.35.0               # Web UI
+streamlit-extras>=0.4.2         # Optional UI helpers (progress, badges, etc.)
+
+# ── Export (PDF / TXT) ──────────────────
+fpdf2>=2.7.9                    # Generate PDF exports
+reportlab>=4.2.0                # Alternative PDF generation (richer layout)
+
+# ── File handling & utilities ───────────
+python-dotenv>=1.0.1            # Load .env for API keys
+pathlib2>=2.3.7                 # Path utilities (stdlib fallback)
+humanize>=4.9.0                 # Human-readable file sizes, durations
+
+# ── Dev / testing (optional) ────────────
+# pytest>=8.0.0
+# black>=24.0.0
+# ruff>=0.4.0
